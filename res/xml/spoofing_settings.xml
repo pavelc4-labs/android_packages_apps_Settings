@@ -42,6 +42,12 @@
             android:summary="@string/play_integrity_fix_summary"
             android:fragment="com.android.settings.system.spoof.PifSettings"
             android:persistent="false" />
+
+        <Preference
+            android:key="rkp_settings"
+            android:title="@string/rkp_title"
+            android:summary="@string/rkp_summary"
+            android:fragment="com.android.settings.system.spoof.RkpSettings" />
     </PreferenceCategory>
 
     <PreferenceCategory

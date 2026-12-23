@@ -478,6 +478,22 @@
     <string name="ts_patch_custom">Per-package patch</string>
     <string name="ts_patch_invalid">Use YYYY-MM-DD, a YYYY-MM-05 template, or per-package blocks</string>
     <string name="ts_failed">Failed: <xliff:g id="error" example="timeout">%1$s</xliff:g></string>
+    <string name="rkp_title">Device RKP</string>
+    <string name="rkp_summary">Remote key provisioning (Duck RKP)</string>
+    <string name="rkp_status_label">Status</string>
+    <string name="rkp_enable_title">Enable device RKP</string>
+    <string name="rkp_enable_summary">Generate keyboxes on device instead of using an imported keybox</string>
+    <string name="rkp_provision_title">Provision now</string>
+    <string name="rkp_provision_summary">Request a fresh keybox from the provisioning service</string>
+    <string name="rkp_unavailable">Device RKP is unavailable on this device</string>
+    <string name="rkp_imported">An imported keybox is in use</string>
+    <string name="rkp_busy">Provisioning&#8230;</string>
+    <string name="rkp_error">Error: <xliff:g id="error" example="timeout">%1$s</xliff:g></string>
+    <string name="rkp_disabled">Disabled</string>
+    <string name="rkp_retry_in">Retry in <xliff:g id="seconds" example="30">%1$d</xliff:g>s</string>
+    <string name="rkp_active">Active</string>
+    <string name="rkp_stage">Stage: <xliff:g id="stage" example="generating">%1$s</xliff:g></string>
+    <string name="rkp_idle">Enabled, waiting for provisioning</string>
     <string name="ts_choose_mode">Target mode</string>
     <string name="ts_mode_off">Not targeted</string>
     <string name="ts_mode_auto">Auto</string>

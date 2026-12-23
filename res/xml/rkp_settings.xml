@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The PixelOS Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="rkp_settings_screen"
+    android:title="@string/rkp_title">
+
+    <Preference
+        android:key="rkp_status"
+        android:title="@string/rkp_status_label"
+        android:summary="@string/rkp_unavailable"
+        android:persistent="false"
+        android:selectable="false" />
+
+    <SwitchPreferenceCompat
+        android:key="rkp_enabled"
+        android:title="@string/rkp_enable_title"
+        android:summary="@string/rkp_enable_summary"
+        android:persistent="false" />
+
+    <Preference
+        android:key="rkp_provision"
+        android:title="@string/rkp_provision_title"
+        android:summary="@string/rkp_provision_summary"
+        android:persistent="false" />
+
+</PreferenceScreen>
