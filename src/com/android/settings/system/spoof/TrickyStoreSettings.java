@@ -40,6 +40,10 @@ import java.nio.charset.StandardCharsets;
 @SearchIndexable
 public class TrickyStoreSettings extends DashboardFragment {
     private static final String TAG = "TrickyStoreSettings";
+    private static final String FETCH_KEYBOX_URL =
+            "https://gitea.com/Evolution-X/keybox/raw/branch/main/keybox.xml";
+    private static final int MAX_KEYBOX_BYTES = 512 * 1024;
+    private java.util.concurrent.ExecutorService mFetchExecutor;
 
     private final ActivityResultLauncher<String[]> mKeyboxImport =
             registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::onKeybox);
@@ -66,6 +70,7 @@ public class TrickyStoreSettings extends DashboardFragment {
         super.onCreatePreferences(savedInstanceState, rootKey);
         click("ts_import_keybox", () ->
                 mKeyboxImport.launch(new String[] {"text/*", "application/*"}));
+        click("ts_fetch_keybox", this::fetchKeybox);
         click("ts_delete_keybox", this::confirmDelete);
         click("ts_import_targets", () ->
                 mTargetImport.launch(new String[] {"text/*", "application/*"}));
@@ -145,6 +150,76 @@ public class TrickyStoreSettings extends DashboardFragment {
             int count = SpoofStore.readTargetMap(list).size();
             targets.setSummary(getString(R.string.spoof_target_count, count));
         }
+    }
+
+    private void fetchKeybox() {
+        if (mFetchExecutor == null) {
+            mFetchExecutor = java.util.concurrent.Executors.newSingleThreadExecutor();
+        }
+        final Preference fetch = findPreference("ts_fetch_keybox");
+        if (fetch != null) fetch.setEnabled(false);
+        toast(getString(R.string.ts_fetch_keybox_running));
+        mFetchExecutor.execute(() -> {
+            String error = null;
+            byte[] raw = null;
+            try {
+                java.net.HttpURLConnection conn =
+                        (java.net.HttpURLConnection) new java.net.URL(FETCH_KEYBOX_URL).openConnection();
+                conn.setConnectTimeout(15_000);
+                conn.setReadTimeout(15_000);
+                conn.setInstanceFollowRedirects(true);
+                if (conn.getResponseCode() != java.net.HttpURLConnection.HTTP_OK) {
+                    throw new java.io.IOException("HTTP " + conn.getResponseCode());
+                }
+                try (java.io.InputStream in = conn.getInputStream()) {
+                    java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                    byte[] buf = new byte[8192];
+                    int n;
+                    while ((n = in.read(buf)) >= 0) {
+                        out.write(buf, 0, n);
+                        if (out.size() > MAX_KEYBOX_BYTES) throw new java.io.IOException("file too large");
+                    }
+                    raw = out.toByteArray();
+                }
+            } catch (Exception e) {
+                error = e.getMessage() == null ? e.toString() : e.getMessage();
+            }
+            final byte[] rawResult = raw;
+            final String errorResult = error;
+            requireActivity().runOnUiThread(() -> onFetchedKeybox(rawResult, errorResult));
+        });
+    }
+
+    private void onFetchedKeybox(byte[] raw, String error) {
+        if (!isAdded()) return;
+        Preference fetch = findPreference("ts_fetch_keybox");
+        if (fetch != null) fetch.setEnabled(true);
+        if (error != null || raw == null) {
+            toast(getString(R.string.ts_fetch_keybox_failed, error == null ? "unknown" : error));
+            return;
+        }
+        String problem = SpoofStore.keyboxProblem(new String(raw, StandardCharsets.UTF_8));
+        if (problem != null) {
+            toast(getString(R.string.ts_fetch_keybox_failed, problem));
+            return;
+        }
+        ContentResolver cr = requireContext().getContentResolver();
+        SpoofStore.putString(cr, Settings.Secure.SPOOF_TRICKYSTORE_KEYBOX,
+                SpoofStore.encodeKeybox(raw));
+        SpoofStore.putString(cr, SpoofStore.KEYBOX_SOURCE, SpoofStore.SOURCE_USER);
+        SpoofStore.stopGms(requireContext());
+        toast(getString(R.string.ts_fetch_keybox_done));
+        SpoofStore.confirmClearPlayStore(requireContext(), R.string.ts_wipe_playstore_message);
+        refresh();
+    }
+
+    @Override
+    public void onDestroy() {
+        if (mFetchExecutor != null) {
+            mFetchExecutor.shutdownNow();
+            mFetchExecutor = null;
+        }
+        super.onDestroy();
     }
 
     private void onKeybox(Uri uri) {

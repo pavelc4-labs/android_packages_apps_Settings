@@ -462,6 +462,10 @@
     <string name="ts_keybox_installed">Keybox installed</string>
     <string name="ts_keybox_user">Keybox imported by you</string>
     <string name="ts_import_keybox">Import keybox</string>
+    <string name="ts_fetch_keybox">Fetch online keybox</string>
+    <string name="ts_fetch_keybox_running">Fetching keybox&#8230;</string>
+    <string name="ts_fetch_keybox_done">Keybox fetched</string>
+    <string name="ts_fetch_keybox_failed">Fetch failed: <xliff:g id="error" example="timeout">%1$s</xliff:g></string>
     <string name="ts_delete_keybox">Delete keybox</string>
     <string name="ts_delete_keybox_title">Delete keybox?</string>
     <string name="ts_delete_keybox_message">The installed keybox is removed.</string>
