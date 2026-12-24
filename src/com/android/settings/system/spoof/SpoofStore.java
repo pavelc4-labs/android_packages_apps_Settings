@@ -147,6 +147,7 @@ final class SpoofStore {
                 TrickyStoreService.DEFAULT_TARGET_LIST);
         putString(cr, Settings.Secure.SPOOF_TRICKYSTORE_PATCH, "");
         putString(cr, Settings.Secure.SPOOF_PIF_CONFIG, "");
+        putString(cr, Settings.Secure.SPOOF_GAMEPROPS_CONFIG, "");
     }
 
     static JSONObject readPif(ContentResolver cr) {

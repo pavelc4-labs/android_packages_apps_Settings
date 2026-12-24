@@ -498,6 +498,16 @@
     <string name="rkp_active">Active</string>
     <string name="rkp_stage">Stage: <xliff:g id="stage" example="generating">%1$s</xliff:g></string>
     <string name="rkp_idle">Enabled, waiting for provisioning</string>
+    <string name="gp_title">Game spoofing</string>
+    <string name="gp_summary">Per-game build properties</string>
+    <string name="gp_enabled_title">Enable game spoofing</string>
+    <string name="gp_enabled_summary">Apply the game property map when each game starts</string>
+    <string name="gp_games_title">Games</string>
+    <string name="gp_no_games">No games configured</string>
+    <string name="gp_import_title">Import config</string>
+    <string name="gp_delete_title">Clear config</string>
+    <string name="gp_imported">Game spoofing config imported</string>
+    <string name="gp_save_failed">Failed: <xliff:g id="error" example="error">%1$s</xliff:g></string>
     <string name="ts_choose_mode">Target mode</string>
     <string name="ts_mode_off">Not targeted</string>
     <string name="ts_mode_auto">Auto</string>

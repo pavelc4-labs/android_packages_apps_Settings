@@ -70,6 +70,12 @@
             android:title="@string/spoofing_photos_title"
             android:summary="@string/spoofing_photos_summary"
             android:persistent="false" />
+
+        <Preference
+            android:key="gameprops_settings"
+            android:title="@string/gp_title"
+            android:summary="@string/gp_summary"
+            android:fragment="com.android.settings.system.spoof.GamePropsSettings" />
     </PreferenceCategory>
 
     <Preference
